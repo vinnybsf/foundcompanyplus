@@ -1,0 +1,9 @@
+services:
+  foundcompanyplus:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./:/app
+    env_file:
+      - .env
+    command: bash -lc "pip install -r requirements.txt && python3 scripts/lead_pipeline.py health"
